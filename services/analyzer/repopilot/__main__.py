@@ -16,9 +16,12 @@ def main() -> int:
     parser.add_argument("--max-files", type=int, default=2000)
     parser.add_argument("--max-file-bytes", type=int, default=1_000_000)
     parser.add_argument("--max-total-bytes", type=int, default=32_000_000)
+    parser.add_argument("--repository-key", help="stable import identity (internal protocol)")
+    parser.add_argument("--snapshot-ref", help="immutable commit or snapshot ID (internal protocol)")
     args = parser.parse_args()
     try:
-        result = analyze(args.source, AnalysisLimits(args.max_files, args.max_file_bytes, args.max_total_bytes))
+        result = analyze(args.source, AnalysisLimits(args.max_files, args.max_file_bytes, args.max_total_bytes),
+                         repository_key=args.repository_key, snapshot_ref=args.snapshot_ref)
         content = json.dumps(result, indent=2, ensure_ascii=False) + "\n" if args.command == "analyze" else result["onboarding_markdown"]
         if args.output:
             args.output.write_text(content, encoding="utf-8")

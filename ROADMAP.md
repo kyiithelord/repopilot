@@ -1,12 +1,11 @@
-# Roadmap
+# Focused roadmap
 
-- **M0 Planning:** product requirements, architecture, graph and API contracts, threat model, acceptance criteria. In progress.
-- **M1 Foundation:** monorepo, API, analyzer, browser shell, persistence, health checks, Compose, CI.
-- **M2 Repository analysis:** local and public GitHub import, jobs, Tree-sitter extraction, snapshot persistence.
-- **M3 Visualization:** source explorer, searchable architecture graph, Mermaid export.
-- **M4 Framework intelligence:** evidence-backed API and database extraction, deterministic onboarding.
-- **M5 Optional AI:** Ollama, scoped retrieval, streaming cited answers.
-- **M6 Release readiness:** security review, integration and browser tests, measured benchmarks, docs, screenshots, v0.1.0.
-- **M7 Later:** Git intelligence, change impact, additional languages and plugins, IDE integration.
+The current priority is the Odoo developer onboarding trace in [docs/PRODUCT_PIVOT.md](docs/PRODUCT_PIVOT.md).
 
-Release numbers and schedules will be set after measured progress. See `IMPLEMENTATION_STATUS.md` for the actual state.
+1. **Trace contract and fixture:** define evidence, ambiguity and a small original Odoo-style button/model/state fixture.
+2. **Odoo extractor:** XML button → model method → literal state mutation on a pinned Odoo commit.
+3. **Trace UI:** search by action label, show a short step-by-step path and clickable source lines. Keep large-repository work scoped to an addon.
+4. **Validation:** verify the Set to Draft scenario against a selected Odoo version, test ambiguous and missing links, document limits.
+5. **Later adapters:** Laravel, React and NestJS after the Odoo workflow works.
+
+Repository-wide diagrams, AI chat, PostgreSQL/Redis workers and broad framework coverage are deferred. The existing generic analyzer is a foundation, not the release goal. RepoPilot remains a working name until a distinct public name is chosen.

@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r services/analyzer/requirements.txt
+      - run: npm ci --prefix apps/web --ignore-scripts
+      - run: go test ./...
+      - run: PYTHONPATH=services/analyzer python -m unittest discover -s services/analyzer/tests -v
+      - run: npm run build --prefix apps/web
+      - run: docker compose config --quiet

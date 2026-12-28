@@ -10,11 +10,11 @@
 
 ## M1–M2
 
-- [ ] Implement and test bounded source discovery.
-- [ ] Parse four MVP languages with Tree-sitter; record evidence and uncertainty.
-- [ ] Create deterministic local CLI and onboarding output.
+- [x] Implement and test bounded source discovery.
+- [x] Parse four MVP languages with Tree-sitter; record evidence and uncertainty for implemented findings.
+- [x] Create deterministic local CLI and onboarding output.
 - [ ] Add Go API and CLI, persistence migrations, job protocol and Compose.
-- [ ] Add public GitHub import with immutable commit and SSRF controls.
+- [x] Add initial public GitHub import with immutable commit and URL allowlist; further resource/security review remains.
 
 ## M3–M6
 

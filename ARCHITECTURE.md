@@ -1,5 +1,7 @@
 # Architecture and decisions
 
+This records the original broader architecture. The current MVP is the Odoo action trace in [docs/PRODUCT_PIVOT.md](docs/PRODUCT_PIVOT.md); extra services are not prerequisites for that trace.
+
 ## System boundary
 
 The planned browser talks only to a versioned Go API. The Go API owns repository identity, access, jobs and persistence. A private Python service owns deterministic parsing and extraction. PostgreSQL stores snapshots and graph data; Redis carries bounded jobs and progress. Ollama is optional. Imported source is untrusted data. Neither service executes project scripts.
@@ -15,7 +17,7 @@ flowchart LR
   Worker -. optional .-> AI[Ollama]
 ```
 
-The first implementation slice runs the Python analyzer directly from the CLI so parsing can be validated before the distributed components exist. This is a documented transitional boundary, not a second analysis implementation.
+The current Go CLI/API invokes the same trusted Python analyzer as a subprocess. The first Docker image packages both processes and the built React app together. Results are held in Go memory. This transitional deployment avoids a second analysis implementation while the graph contract is validated; persistence, queueing, and service separation remain planned.
 
 ## ADR-001: deterministic analysis first
 
