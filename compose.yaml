@@ -1,0 +1,22 @@
+services:
+  repopilot:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - "${REPOPILOT_SOURCE_DIR:-.}:/sources:ro"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "repopilot", "doctor"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

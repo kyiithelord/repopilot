@@ -1,5 +1,7 @@
 # Product requirements (Milestone 0)
 
+This is the original broad product plan. The current MVP scope is [PRODUCT_PIVOT.md](PRODUCT_PIVOT.md); use that document for new implementation decisions.
+
 ## Problem and audience
 
 Developers joining an unfamiliar codebase need to locate entry points, dependencies, APIs, and data models without trusting generated descriptions. RepoPilot should make the path from a finding to its source file short and clear. Its first audience is a developer analyzing a repository on their own machine.

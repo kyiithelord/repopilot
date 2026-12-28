@@ -23,3 +23,7 @@ All public routes live under `/api/v1`. JSON errors use `{ "error": { "code": ".
 The Go-to-Python protocol is private, versioned as `analyzer.v1`. A job request contains `analysis_id`, `repository_id`, `snapshot_id`, read-only source location, resource limits and requested adapters. The result contains graph schema version, file inventory, findings and skipped-file reasons. API code validates all returned paths and versions before persistence. No arbitrary source path from the browser is passed to the worker.
 
 The schema at `packages/graph-schema/schema.json` is the canonical graph shape. This contract is a planning deliverable; endpoint implementation status is in `IMPLEMENTATION_STATUS.md`.
+
+## Implemented local subset
+
+`POST /api/v1/analyses` accepts `{ "path": "relative/path" }` or `{ "path": "https://github.com/owner/repo" }`. It analyzes synchronously and returns ID, snapshot, Git commit when relevant, file count and node count. `GET /api/v1/analyses/{id}`, `/graph`, `/files`, `/files/{path}`, `/onboarding`, and `DELETE /api/v1/analyses/{id}` are implemented. Analysis state is in memory; there are no jobs, pagination, authentication or persistent data yet. Only local binding is supported.

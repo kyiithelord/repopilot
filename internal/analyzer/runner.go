@@ -49,18 +49,39 @@ type File struct {
 	SHA256   string `json:"sha256"`
 }
 
+type Coverage struct {
+	Complete      bool   `json:"complete"`
+	LimitReason   string `json:"limit_reason"`
+	AnalyzedFiles int    `json:"analyzed_files"`
+	AnalyzedBytes int    `json:"analyzed_bytes"`
+}
+
 type Result struct {
 	Graph              Graph            `json:"graph"`
 	Files              []File           `json:"files"`
 	Skipped            []map[string]any `json:"skipped"`
 	OnboardingMarkdown string           `json:"onboarding_markdown"`
+	GitCommitSHA       string           `json:"git_commit_sha,omitempty"`
+	Coverage           Coverage         `json:"coverage"`
 }
 
 func Run(ctx context.Context, source string) (Result, error) {
+	return RunWithIdentity(ctx, source, "", "")
+}
+
+func RunWithIdentity(ctx context.Context, source, repositoryKey, snapshotRef string) (Result, error) {
 	var result Result
 	python := os.Getenv("REPOPILOT_PYTHON")
 	if python == "" {
-		python = "python3"
+		for _, candidate := range []string{filepath.Join(".venv", "bin", "python"), filepath.Join(".venv", "Scripts", "python.exe")} {
+			if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+				python = candidate
+				break
+			}
+		}
+		if python == "" {
+			python = "python3"
+		}
 	}
 	modulePath := os.Getenv("REPOPILOT_ANALYZER_PATH")
 	if modulePath == "" {
@@ -71,7 +92,14 @@ func Run(ctx context.Context, source string) (Result, error) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, python, "-m", "repopilot", "analyze", source)
+	args := []string{"-m", "repopilot", "analyze", source}
+	if repositoryKey != "" {
+		args = append(args, "--repository-key", repositoryKey)
+	}
+	if snapshotRef != "" {
+		args = append(args, "--snapshot-ref", snapshotRef)
+	}
+	cmd := exec.CommandContext(ctx, python, args...)
 	cmd.Env = append(os.Environ(), "PYTHONPATH="+modulePath)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &stdout, &stderr

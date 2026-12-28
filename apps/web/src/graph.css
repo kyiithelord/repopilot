@@ -1,0 +1,82 @@
+.react-flow__handle {
+  width: 6px !important;
+  height: 6px !important;
+  min-width: 6px !important;
+  min-height: 6px !important;
+  background: #87a7d8 !important;
+  border: 1px solid #192334 !important;
+}
+
+.react-flow__node-default {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+}
+
+.graph-node-label {
+  display: block;
+  max-width: 194px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.react-flow__edge-path {
+  stroke: #71839d;
+  stroke-opacity: 0.48;
+  stroke-width: 1.2;
+}
+
+.graph-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.graph-note {
+  position: static;
+  flex: 0 0 auto;
+  margin: 8px 12px;
+  align-self: flex-start;
+}
+
+.graph-canvas {
+  flex: 1;
+  min-height: 0;
+}
+
+.coverage-warning {
+  color: #f7cf8d;
+  background: #332713;
+  border: 1px solid #765725;
+  border-radius: 6px;
+  padding: 8px 11px;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.scope-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 9px;
+  color: #9caabb;
+  font-size: 12px;
+}
+
+.scope-control input {
+  width: min(360px, 100%);
+  background: #151d28;
+  border: 1px solid #33404e;
+  border-radius: 7px;
+  color: #e4e9f0;
+  padding: 8px 10px;
+}
+
+@media (max-width: 600px) {
+  .scope-control {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
