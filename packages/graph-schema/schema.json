@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://repopilot.dev/schemas/graph/v1.json",
+  "title": "RepoPilot analysis graph v1",
+  "type": "object",
+  "required": ["schema_version", "repository_id", "analysis_id", "snapshot_id", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "repository_id": {"type": "string", "minLength": 1},
+    "analysis_id": {"type": "string", "minLength": 1},
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["path", "start_line", "end_line", "language", "method", "resolution", "confidence"],
+      "properties": {
+        "path": {"type": "string"},
+        "start_line": {"type": "integer", "minimum": 0},
+        "end_line": {"type": "integer", "minimum": 0},
+        "language": {"type": "string"},
+        "method": {"enum": ["tree-sitter", "manifest", "sql", "repository"]},
+        "resolution": {"enum": ["resolved", "inferred", "unresolved"]},
+        "confidence": {"enum": ["high", "medium", "low"]}
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "name", "evidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"enum": ["repository", "package", "directory", "file", "module", "class", "interface", "function", "method", "variable", "api_endpoint", "database_model", "database_table", "external_dependency", "service", "configuration"]},
+        "name": {"type": "string"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "additionalProperties": true
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "type", "source", "target", "evidence"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"enum": ["CONTAINS", "IMPORTS", "DEPENDS_ON", "CALLS", "DEFINES", "INHERITS", "IMPLEMENTS", "REFERENCES", "EXPOSES", "READS_FROM", "WRITES_TO", "FOREIGN_KEY"]},
+        "source": {"type": "string"},
+        "target": {"type": "string"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
